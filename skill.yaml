@@ -1,0 +1,5 @@
+name: "bsc_mint_precheck"
+title: "BSC Mint Precheck"
+description: "Read-only precheck for BNB Chain mint/claim opportunities: paste a URL or contract address and get the mint contract, functions, price, wallet eligibility, remaining quota, open status, risk flags and an eth_call simulation — matched against a local experience library of past mints. Never signs, approves or pays."
+category: "Finance"
+include_in_prompt: true

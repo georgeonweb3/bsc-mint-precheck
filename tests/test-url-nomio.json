@@ -1,0 +1,113 @@
+{
+  "input": "https://nomio.uk",
+  "wallet": "<your-agent-wallet>",
+  "chain": "BSC (56)",
+  "mode": "READ-ONLY: no signing, no approvals, no payments",
+  "resolution": {
+    "contract": "0x84B61D73E098e7D46B214bF0032E5C5CdfbAc433",
+    "note": "address extracted from URL (7 candidate(s) on page)",
+    "all_candidates": [
+      "0x84B61D73E098e7D46B214bF0032E5C5CdfbAc433",
+      "0xcbeE2612E3f3FEb298b274E7119a6a9ce08871b9",
+      "0xeFf514283A109613A5Ae7306e1266Ec52EaB63d2",
+      "0xe5d9694BA55FE41a792fD9F1D1d5b08ec7C57b0d",
+      "0x48b5e5573e76CaAa41a893496dE6C857720E6b40",
+      "0xC9747B35800eB4A0A3221EB45cb9FcDE7463728C",
+      "0xa41Dd6a32dd7a0EfB405Cb38716015Ff44E9877D"
+    ]
+  },
+  "contract_facts": {
+    "is_contract": true,
+    "code_size_bytes": 2103,
+    "block_at_check": 131499711,
+    "is_proxy_eip1967": false,
+    "implementation": null,
+    "proxy_admin": null,
+    "functions_present": [
+      "balanceOf(address)",
+      "decimals()",
+      "name()",
+      "owner()",
+      "symbol()",
+      "totalSupply()"
+    ]
+  },
+  "identity": {
+    "type": "ERC20-like token",
+    "name": "Nomio",
+    "symbol": "NOMIO",
+    "decimals": 18,
+    "owner": "0x8a4e6a11789507f39898b840b351c9b102e4c3e7",
+    "paused": null
+  },
+  "supply": {
+    "totalSupply": 10000000000000000000000000000,
+    "maxSupply": null,
+    "remaining": null
+  },
+  "price": {
+    "wei": null,
+    "bnb": "unknown",
+    "via_function": null,
+    "all_price_probes": {}
+  },
+  "open_status": {
+    "probes": {},
+    "open": null,
+    "paused": null
+  },
+  "wallet_eligibility": {
+    "wallet": "<your-agent-wallet>",
+    "balanceOf": 0,
+    "probes": {
+      "balanceOf(address)": 0
+    }
+  },
+  "simulation": {
+    "note": "eth_call only \u2014 nothing was signed or sent",
+    "attempts": []
+  },
+  "risk": {
+    "anomalies": [],
+    "notes": [
+      "contract has an owner (0x8a4e6a11789507f39898b840b351c9b102e4c3e7) \u2014 owner privileges are a centralisation note, check what owner can change",
+      "no open-status or price function answered \u2014 status inferred from simulation only",
+      "source-code verification (BscScan verified source) and token honeypot/tax audit are NOT covered by this script \u2014 run them before any execution (hunter rule 2)"
+    ]
+  },
+  "library_matches": [
+    {
+      "project": "AGENT MAO (MAOAI)",
+      "similarity": 0.833,
+      "match_type": "abi_shape",
+      "outcome": "success_user_minted",
+      "failure_reason": null,
+      "mint_method": {
+        "summary": "First mint per Agent ID = 1,000,000 MAOAI, gas only (guide-typical gas ~0.000011 BNB); later mints paid 0.001 BNB each (skip). The token contract itself exposes NO mint function \u2014 the mint runs through the project's launch flow, not this CA.",
+        "price_bnb": "0"
+      }
+    },
+    {
+      "project": "BLOB Miner NFT",
+      "similarity": 0.308,
+      "match_type": "abi_shape",
+      "outcome": "sold_out",
+      "failure_reason": "totalSupply reached 3333/3333; mint() simulation from the wallet reverted \u2014 allocation exhausted",
+      "mint_method": {
+        "summary": "mint() gas only, ~149k gas, Agent ID gated",
+        "price_bnb": "0"
+      }
+    }
+  ],
+  "identification_path": "reused known shape from 'AGENT MAO (MAOAI)' (similarity 0.833, abi_shape) \u2014 addresses, price and parameters were still re-verified live in this run",
+  "verdict": "UNKNOWN_NEEDS_AI_REVIEW",
+  "timings_seconds": {
+    "fetch_url": 0.701,
+    "bytecode_and_proxy": 0.736,
+    "parallel_view_probes": 5.255,
+    "simulation_eth_call_only": 0.009,
+    "risk_checks": 0.0,
+    "library_match": 0.004
+  },
+  "total_seconds": 6.794
+}

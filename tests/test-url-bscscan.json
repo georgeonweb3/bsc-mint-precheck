@@ -1,0 +1,106 @@
+{
+  "input": "https://bscscan.com/token/0xBB357ecA84A438Caaa3a8783d78eDAA57B5d665d",
+  "wallet": "<your-agent-wallet>",
+  "chain": "BSC (56)",
+  "mode": "READ-ONLY: no signing, no approvals, no payments",
+  "resolution": {
+    "contract": "0xBB357ecA84A438Caaa3a8783d78eDAA57B5d665d",
+    "note": "address extracted from the URL itself",
+    "all_candidates": [
+      "0xBB357ecA84A438Caaa3a8783d78eDAA57B5d665d"
+    ]
+  },
+  "contract_facts": {
+    "is_contract": true,
+    "code_size_bytes": 2225,
+    "block_at_check": 131499695,
+    "is_proxy_eip1967": false,
+    "implementation": null,
+    "proxy_admin": null,
+    "functions_present": [
+      "balanceOf(address)",
+      "decimals()",
+      "name()",
+      "symbol()",
+      "totalSupply()"
+    ]
+  },
+  "identity": {
+    "type": "ERC20-like token",
+    "name": "Agent Mao",
+    "symbol": "MAOAI",
+    "decimals": 18,
+    "owner": null,
+    "paused": null
+  },
+  "supply": {
+    "totalSupply": 29737400000000000000000000000,
+    "maxSupply": null,
+    "remaining": null
+  },
+  "price": {
+    "wei": null,
+    "bnb": "unknown",
+    "via_function": null,
+    "all_price_probes": {}
+  },
+  "open_status": {
+    "probes": {},
+    "open": null,
+    "paused": null
+  },
+  "wallet_eligibility": {
+    "wallet": "<your-agent-wallet>",
+    "balanceOf": 1000000000000000000000000,
+    "probes": {
+      "balanceOf(address)": 1000000000000000000000000
+    }
+  },
+  "simulation": {
+    "note": "eth_call only \u2014 nothing was signed or sent",
+    "attempts": []
+  },
+  "risk": {
+    "anomalies": [],
+    "notes": [
+      "possible DELEGATECALL opcode bytes in code (heuristic scan, low confidence) \u2014 flag for AI review if this contract is unfamiliar",
+      "no open-status or price function answered \u2014 status inferred from simulation only",
+      "source-code verification (BscScan verified source) and token honeypot/tax audit are NOT covered by this script \u2014 run them before any execution (hunter rule 2)"
+    ]
+  },
+  "library_matches": [
+    {
+      "project": "AGENT MAO (MAOAI)",
+      "similarity": 1.0,
+      "match_type": "exact_contract",
+      "outcome": "success_user_minted",
+      "failure_reason": null,
+      "mint_method": {
+        "summary": "First mint per Agent ID = 1,000,000 MAOAI, gas only (guide-typical gas ~0.000011 BNB); later mints paid 0.001 BNB each (skip). The token contract itself exposes NO mint function \u2014 the mint runs through the project's launch flow, not this CA.",
+        "price_bnb": "0"
+      }
+    },
+    {
+      "project": "BLOB Miner NFT",
+      "similarity": 0.333,
+      "match_type": "abi_shape",
+      "outcome": "sold_out",
+      "failure_reason": "totalSupply reached 3333/3333; mint() simulation from the wallet reverted \u2014 allocation exhausted",
+      "mint_method": {
+        "summary": "mint() gas only, ~149k gas, Agent ID gated",
+        "price_bnb": "0"
+      }
+    }
+  ],
+  "identification_path": "reused known shape from 'AGENT MAO (MAOAI)' (similarity 1.0, exact_contract) \u2014 addresses, price and parameters were still re-verified live in this run",
+  "verdict": "UNKNOWN_NEEDS_AI_REVIEW",
+  "timings_seconds": {
+    "resolve_input": 0.0,
+    "bytecode_and_proxy": 1.028,
+    "parallel_view_probes": 5.423,
+    "simulation_eth_call_only": 0.01,
+    "risk_checks": 0.0,
+    "library_match": 0.011
+  },
+  "total_seconds": 6.561
+}

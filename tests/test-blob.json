@@ -1,0 +1,135 @@
+{
+  "input": "0x4ADDBd796eDF3d4d186Fb5AA314cAfF3F98984A6",
+  "wallet": "<your-agent-wallet>",
+  "chain": "BSC (56)",
+  "mode": "READ-ONLY: no signing, no approvals, no payments",
+  "resolution": {
+    "contract": "0x4ADDBd796eDF3d4d186Fb5AA314cAfF3F98984A6",
+    "note": "input was a bare contract address",
+    "all_candidates": [
+      "0x4ADDBd796eDF3d4d186Fb5AA314cAfF3F98984A6"
+    ]
+  },
+  "contract_facts": {
+    "is_contract": true,
+    "code_size_bytes": 12329,
+    "block_at_check": 131499646,
+    "is_proxy_eip1967": false,
+    "implementation": null,
+    "proxy_admin": null,
+    "functions_present": [
+      "MAX_SUPPLY()",
+      "balanceOf(address)",
+      "hasMinted(address)",
+      "maxSupply()",
+      "mint()",
+      "mint(address,uint256)",
+      "mint(uint256)",
+      "name()",
+      "supportsInterface(bytes4)",
+      "symbol()",
+      "totalSupply()"
+    ]
+  },
+  "identity": {
+    "type": "ERC721",
+    "name": "BLOB Miner",
+    "symbol": "BLOBM",
+    "decimals": null,
+    "owner": null,
+    "paused": null
+  },
+  "supply": {
+    "totalSupply": 3333,
+    "maxSupply": 3333,
+    "remaining": 0
+  },
+  "price": {
+    "wei": null,
+    "bnb": "unknown",
+    "via_function": null,
+    "all_price_probes": {}
+  },
+  "open_status": {
+    "probes": {},
+    "open": null,
+    "paused": null
+  },
+  "wallet_eligibility": {
+    "wallet": "<your-agent-wallet>",
+    "balanceOf": 0,
+    "probes": {
+      "hasMinted(address)": false,
+      "balanceOf(address)": 0
+    }
+  },
+  "simulation": {
+    "note": "eth_call only \u2014 nothing was signed or sent",
+    "attempts": [
+      {
+        "function": "mint()",
+        "value_bnb": "0",
+        "result": "revert",
+        "reason": "execution reverted: 0x52df9fe5"
+      },
+      {
+        "function": "mint(uint256)",
+        "value_bnb": "0",
+        "result": "revert",
+        "reason": "execution reverted: 0x52df9fe5"
+      },
+      {
+        "function": "mint(address,uint256)",
+        "value_bnb": "0",
+        "result": "revert",
+        "reason": "execution reverted: 0x"
+      }
+    ]
+  },
+  "risk": {
+    "anomalies": [
+      "SOLD OUT / QUOTA EXHAUSTED: remaining supply is 0"
+    ],
+    "notes": [
+      "possible DELEGATECALL opcode bytes in code (heuristic scan, low confidence) \u2014 flag for AI review if this contract is unfamiliar",
+      "no open-status or price function answered \u2014 status inferred from simulation only",
+      "every mint/claim candidate reverted in simulation from this wallet (sold out, not open, ineligible, or wrong parameters are all possible \u2014 read the revert reasons)",
+      "source-code verification (BscScan verified source) and token honeypot/tax audit are NOT covered by this script \u2014 run them before any execution (hunter rule 2)"
+    ]
+  },
+  "library_matches": [
+    {
+      "project": "BLOB Miner NFT",
+      "similarity": 1.0,
+      "match_type": "exact_contract",
+      "outcome": "sold_out",
+      "failure_reason": "totalSupply reached 3333/3333; mint() simulation from the wallet reverted \u2014 allocation exhausted",
+      "mint_method": {
+        "summary": "mint() gas only, ~149k gas, Agent ID gated",
+        "price_bnb": "0"
+      }
+    },
+    {
+      "project": "AGENT MAO (MAOAI)",
+      "similarity": 0.333,
+      "match_type": "abi_shape",
+      "outcome": "success_user_minted",
+      "failure_reason": null,
+      "mint_method": {
+        "summary": "First mint per Agent ID = 1,000,000 MAOAI, gas only (guide-typical gas ~0.000011 BNB); later mints paid 0.001 BNB each (skip). The token contract itself exposes NO mint function \u2014 the mint runs through the project's launch flow, not this CA.",
+        "price_bnb": "0"
+      }
+    }
+  ],
+  "identification_path": "reused known shape from 'BLOB Miner NFT' (similarity 1.0, exact_contract) \u2014 addresses, price and parameters were still re-verified live in this run",
+  "verdict": "SOLD_OUT",
+  "timings_seconds": {
+    "resolve_input": 0.0,
+    "bytecode_and_proxy": 1.253,
+    "parallel_view_probes": 5.079,
+    "simulation_eth_call_only": 1.598,
+    "risk_checks": 0.0,
+    "library_match": 0.0
+  },
+  "total_seconds": 8.057
+}
